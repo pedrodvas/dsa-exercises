@@ -16,7 +16,7 @@
 20: Valid Parentheses
 21: Merge Two Sorted Lists
 22: Generate Parentheses
-23: Merge k Sorted Lists HALF
+23: Merge k Sorted Lists
 42: Trapping Rain Water
 48: Rotate Image
 56: Merge Intervals
