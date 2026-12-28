@@ -8,14 +8,12 @@ class Solution:
                 words_dict[i] += 1
             else:
                 words_dict[i] = 1
-
-        print(words_dict)
         
         for i in range(word_size):
             valid_word_count = 0
             total_word_count = len(words)
-            p1 = 0
-            p2 = 0
+            p1 = i
+            p2 = i
             s_bound = len(s)
             while p2 < s_bound:
                 if valid_word_count == len(words) and p2 - p1 == len(words)*len(words[0]):
@@ -23,9 +21,6 @@ class Solution:
                 if valid_word_count < total_word_count:
                     p2 += word_size
                     curr_word = s[p2-word_size:p2]
-                    print(f"word analyzed at {p2-word_size} to {p2}")
-                    print(f"in string {s}")
-                    print(f"resulting in {s[p2-word_size:p2]}")
                     if curr_word in words_dict:
                         words_dict[curr_word] -= 1
                         if words_dict[curr_word] >= 0:
@@ -38,6 +33,15 @@ class Solution:
                         if words_dict[curr_word] > 0:
                             valid_word_count -= 1
 
+            while p1 < s_bound:
+                if valid_word_count == len(words) and p2 - p1 == len(words)*len(words[0]):
+                    ret_list.append(p1)
+                p1 += word_size
+                curr_word = s[p1-word_size:p1]
+                if curr_word in words_dict:
+                    words_dict[curr_word] += 1
+                    if words_dict[curr_word] > 0:
+                        valid_word_count -= 1
         return ret_list
 
     def findSubstring0(self, s: str, words: list[str]) -> list[int]:
