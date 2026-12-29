@@ -1,3 +1,3 @@
-a = "a"
+a = "ad"
 a = a+"a"
 print(a)
