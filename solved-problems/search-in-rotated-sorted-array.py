@@ -1,3 +1,5 @@
+import bisect
+
 class Solution:
     def search(self, nums: list[int], target: int) -> int:
         '''
@@ -59,7 +61,10 @@ class Solution:
         p1 = 0
         p2 = len(nums) - 1
         while p2 - p1 > 2:
-            mid = (p2-p1)//2
+            mid = (p2+p1)//2
+            print(f"p1={p1} mid={mid} p2={p2}\n")
+            #print(f"{nums[p1:p2+1]}")
+
             if nums[mid] == target:
                 return mid
             
@@ -69,14 +74,45 @@ class Solution:
                         p2 = mid #split on right, target [p1:mid]
                     elif nums[p1] > target:
                         p1 = mid #split on right, target [split:p2]
+                    else:
+                        return p1
                 elif nums[p1] > nums[mid]:
                     p2 = mid #split on left, target [split:mid]
-            
+                else: #nums[mid] == nums[p1]
+                    p1 += 1
+                    while nums[p1] == nums[mid]:
+                        p1 += 1
+                    '''
+                the split can be between p1 and mid,
+                and all nums[mid]->nums[p2]+nums[p1]->split
+                can be equal
+                
+                it can also be between  p2 and mid
+                and in that case
+                all nums[p1]->nums[1] are equal
+                    '''
             elif target > nums[mid]:
                 if nums[p2] > nums[mid]: #split on left
                     if nums[p2] > target:
                         p1 = mid #split on left, target [mid:p2]
                     elif target > nums[p2]:
                         p2 = mid #split on left, target [p1: split]
+                    else:
+                        return p2
                 elif nums[mid] > nums[p2]: 
                     p1 = mid #split on right, target [mid:split]
+                else: #nums[p2] == nums[mid]
+                    p2 -= 1
+                    while nums[p2] == nums[mid]:
+                        p2 -= 1
+
+        i = p1
+        while i <= p2:
+            if nums[i] == target:
+                return i
+            i += 1
+        return -1
+
+if __name__ == "__main__":
+    s = Solution()
+    s.search([4,5,6,7,0,1,2], 2)
