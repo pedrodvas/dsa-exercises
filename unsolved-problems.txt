@@ -2,7 +2,6 @@ leetcode 150
     training both logic and speed
 
 4: Median of Two Sorted Arrays
-39: Combination Sum
 42: Trapping Rain Water
 45: Jump Game II
 46: Permutations
