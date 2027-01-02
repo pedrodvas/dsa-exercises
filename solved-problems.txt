@@ -4,6 +4,7 @@
 4: Median of Two Sorted Arrays
 5: Longest Palindromic Substring
 6: Zigzag Conversion
+7: Reverse Integer
 9: Palindrome Number
 10: Regular Expression Matching
 11: Container With Most Water
